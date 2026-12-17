@@ -23,7 +23,7 @@ Windows 版の Release ビルド後に実行します。
 cpack --config build/CPackConfig.cmake -C Release -B out
 ```
 
-`out/acemd-windows-x64.zip` に両方の実行ファイル、起動案内、acemd 本体の MIT ライセンス、第三者通知とライセンス本文が入ります。[使い方](USAGE.md) · [MIT ライセンス](../LICENSE) · [第三者ソフトウェア](../THIRD_PARTY_NOTICES.md)
+`out/acemd-windows-x64.zip` に両方の実行ファイル、起動案内 `README.md`、使い方 `docs/USAGE.md`、ビルド手順 `docs/BUILD.md`、acemd 本体の MIT ライセンス、第三者通知とライセンス本文が入ります。[使い方](USAGE.md) · [MIT ライセンス](../LICENSE) · [第三者ソフトウェア](../THIRD_PARTY_NOTICES.md)
 
 ## GitHub Actions とリリース
 
@@ -31,7 +31,11 @@ cpack --config build/CPackConfig.cmake -C Release -B out
 
 ホストランナー上のテストでは、既定の WASAPI 出力デバイスを必要とする実再生テスト 2 件を除外します。音源処理と WAV 出力のテストは CI でも実行し、実再生テストは音声出力のある Windows で通常の CTest コマンドから実行できます。
 
-公開する版は `CMakeLists.txt` の `project()` に設定し、そのコミットに `vX.Y.Z` タグを付けて push します。たとえば 1.0.0 なら `v1.0.0` です。タグの push で同じワークフローがタグのコミットをビルド・テストし、その実行の成果物を取得します。SHA-256 と実行ファイルの製品バージョン（例 `1.0.0.0`）の照合に成功すると、ZIP とチェックサムを GitHub Releases に公開します。リリース本文は `.github/release-notes/vX.Y.Z.md` を使い、該当ファイルがなければ `default.md` を使います。
+1. 公開する版を `CMakeLists.txt` の `project()` に設定し、そのコミットをブランチに push します。
+2. 同じコミットの **Windows x64** が成功し、`acemd-windows-x64` の成果物が取得できることを確認します。
+3. そのコミットに `vX.Y.Z` タグを付けて push します。たとえば 1.0.0 なら `v1.0.0` です。
+
+タグの push で **Publish Windows release** が起動し、タグと同じコミットの成功済みブランチビルドから ZIP とチェックサムを取得します。SHA-256 と実行ファイルの製品バージョン（例 `1.0.0.0`）の照合に成功すると、両ファイルを GitHub Releases に公開します。成果物が期限切れの場合は、同じコミットのブランチビルドを再実行してから公開ワークフローを再実行します。リリース本文は `.github/release-notes/vX.Y.Z.md` を使い、該当ファイルがなければ `default.md` を使います。
 
 ## English
 
@@ -56,7 +60,7 @@ Run this command after building the Windows Release configuration.
 cpack --config build/CPackConfig.cmake -C Release -B out
 ```
 
-`out/acemd-windows-x64.zip` contains both executables, a getting-started guide, the MIT License for acemd, and third-party notices and license texts. [Usage](USAGE.md#english) · [MIT License](../LICENSE) · [Third-party software](../THIRD_PARTY_NOTICES.md#english)
+`out/acemd-windows-x64.zip` contains both executables, a getting-started guide in `README.md`, the user guide in `docs/USAGE.md`, the build guide in `docs/BUILD.md`, the MIT License for acemd, and third-party notices and license texts. [Usage](USAGE.md#english) · [MIT License](../LICENSE) · [Third-party software](../THIRD_PARTY_NOTICES.md#english)
 
 ### GitHub Actions and releases
 
@@ -64,4 +68,8 @@ cpack --config build/CPackConfig.cmake -C Release -B out
 
 Hosted CI excludes the two playback checks that require a default WASAPI output device. Audio synthesis and WAV output tests still run in CI. The standard CTest command runs the playback checks on a Windows machine with audio output.
 
-Set the release version in `project()` in `CMakeLists.txt`, tag that commit as `vX.Y.Z`, and push the tag. For example, use `v1.0.0` for version 1.0.0. The tag push runs the same workflow against the tagged commit and downloads the artifact from that run. After checking the SHA-256 and the Windows product version (for example, `1.0.0.0`), the workflow publishes the ZIP and checksum to GitHub Releases. Release notes come from `.github/release-notes/vX.Y.Z.md`, with `default.md` as the fallback.
+1. Set the release version in `project()` in `CMakeLists.txt` and push the commit to a branch.
+2. Wait for **Windows x64** to succeed on that commit and confirm that the `acemd-windows-x64` artifact is available.
+3. Tag that commit as `vX.Y.Z` and push the tag. For example, use `v1.0.0` for version 1.0.0.
+
+The tag push starts **Publish Windows release**, which retrieves the ZIP and checksum from a successful branch build of the tagged commit. After checking the SHA-256 and Windows product version (for example, `1.0.0.0`), it publishes both files to GitHub Releases. If the artifact has expired, rerun the branch build for the same commit before rerunning the release workflow. Release notes come from `.github/release-notes/vX.Y.Z.md`, with `default.md` as the fallback.
