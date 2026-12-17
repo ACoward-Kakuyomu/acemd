@@ -1,0 +1,7 @@
+#pragma once
+
+#define IDD_STATE_TITLE 200
+#define IDC_STATE_TITLE 201
+#define IDD_STATE_MANAGER 202
+#define IDC_STATE_LIST 203
+#define IDC_EDIT_STATE_TITLE 204

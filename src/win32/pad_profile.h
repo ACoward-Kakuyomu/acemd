@@ -1,0 +1,7 @@
+#pragma once
+
+#define IDD_PAD_PROFILE 330
+#define IDC_PAD_PROFILE_MEDIA 331
+#define IDC_PAD_PROFILE_1 332
+#define IDC_PAD_PROFILE_2 333
+#define IDC_PAD_PROFILE_HINT 334

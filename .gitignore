@@ -1,0 +1,12 @@
+/build*/
+/out/
+/.vs/
+/roms/
+/bios/
+/discs/
+*.user
+*.suo
+*.sqlite3*
+*.srm
+*.brm
+*.chd

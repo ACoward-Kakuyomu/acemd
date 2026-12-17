@@ -1,0 +1,66 @@
+#include <windows.h>
+#include "input_settings.h"
+
+#define KEY_ROW(i, x, y) \
+    LTEXT "", IDC_INPUT_LABEL_BASE+i, x, y+2, 36, 10 \
+    EDITTEXT IDC_INPUT_KEY_BASE+i, x+38, y, 107, 13, ES_READONLY | ES_AUTOHSCROLL | WS_TABSTOP
+#define BUTTON_ROW(i, x, y) \
+    LTEXT "", IDC_INPUT_BUTTON_LABEL_BASE+i, x, y+2, 36, 10, NOT WS_VISIBLE \
+    EDITTEXT IDC_INPUT_BUTTON_BASE+i, x+38, y, 107, 13, ES_READONLY | ES_AUTOHSCROLL | WS_TABSTOP | NOT WS_VISIBLE
+#define SHORTCUT_ROW(i, label, x, y) \
+    LTEXT label, -1, x, y+2, 51, 10 \
+    EDITTEXT IDC_INPUT_SHORTCUT_BASE+i, x+52, y, 93, 13, ES_READONLY | ES_AUTOHSCROLL | WS_TABSTOP
+
+IDD_INPUT_SETTINGS DIALOGEX 0, 0, 324, 151
+STYLE DS_CONTROL | DS_SETFONT | WS_CHILD
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "&Player", -1, 8, 12, 30, 9
+    COMBOBOX IDC_INPUT_PLAYER, 40, 10, 58, 52, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT "&Source", -1, 109, 12, 32, 9
+    COMBOBOX IDC_INPUT_SOURCE, 143, 10, 69, 52, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT "XInput s&lot", IDC_INPUT_SLOT_LABEL, 220, 12, 50, 9, NOT WS_VISIBLE
+    COMBOBOX IDC_INPUT_SLOT, 272, 10, 44, 83, CBS_DROPDOWNLIST | WS_TABSTOP | NOT WS_VISIBLE
+    LTEXT "", IDC_INPUT_HELP, 8, 33, 307, 11
+    KEY_ROW(0, 8, 46)
+    KEY_ROW(1, 8, 60)
+    KEY_ROW(2, 8, 74)
+    KEY_ROW(3, 8, 88)
+    KEY_ROW(10, 8, 102)
+    KEY_ROW(11, 8, 116)
+    KEY_ROW(4, 170, 46)
+    KEY_ROW(5, 170, 60)
+    KEY_ROW(6, 170, 74)
+    KEY_ROW(7, 170, 88)
+    KEY_ROW(8, 170, 102)
+    KEY_ROW(9, 170, 116)
+    BUTTON_ROW(6, 8, 46)
+    BUTTON_ROW(7, 8, 60)
+    BUTTON_ROW(0, 170, 46)
+    BUTTON_ROW(1, 170, 60)
+    BUTTON_ROW(2, 170, 74)
+    BUTTON_ROW(3, 170, 88)
+    BUTTON_ROW(4, 170, 102)
+    BUTTON_ROW(5, 170, 116)
+    PUSHBUTTON "S&hortcuts...", IDC_INPUT_SHORTCUTS, 8, 85, 82, 14, NOT WS_VISIBLE
+    LTEXT "", IDC_INPUT_STATUS, 80, 137, 236, 10
+    PUSHBUTTON "&Defaults", IDC_INPUT_DEFAULTS, 8, 133, 62, 14
+END
+
+IDD_XINPUT_SHORTCUTS DIALOGEX 0, 0, 324, 143
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "XInput Shortcuts"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Left stick press: Fast forward    Right stick press: Fullscreen\nTilt the right stick before pressing a state shortcut.", -1, 8, 8, 308, 22
+    LTEXT "Press a controller button to assign it. Delete clears the assignment.", IDC_INPUT_HELP, 8, 33, 308, 10
+    SHORTCUT_ROW(0, "Save state", 8, 49)
+    SHORTCUT_ROW(1, "Load state", 8, 65)
+    SHORTCUT_ROW(2, "Previous slot", 170, 49)
+    SHORTCUT_ROW(3, "Next slot", 170, 65)
+    LTEXT "", IDC_INPUT_SHORTCUT_CONFLICT, 8, 83, 308, 22
+    LTEXT "", IDC_INPUT_STATUS, 8, 106, 308, 10
+    PUSHBUTTON "&Defaults", IDC_INPUT_DEFAULTS, 8, 120, 62, 14
+    DEFPUSHBUTTON "OK", IDOK, 198, 120, 55, 14
+    PUSHBUTTON "Cancel", IDCANCEL, 261, 120, 55, 14
+END

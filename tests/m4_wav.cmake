@@ -1,0 +1,15 @@
+execute_process(COMMAND "${HEADLESS}" "${ROM}" 900000 --wav "${WAV}"
+    RESULT_VARIABLE result OUTPUT_VARIABLE report ERROR_VARIABLE error)
+if(NOT result STREQUAL "0" OR NOT report MATCHES "ticks=900000 68k=stopped .*z80_fault=0 ram0=a4")
+    message(FATAL_ERROR "Synthetic ROM did not complete: ${report}${error}")
+endif()
+file(SIZE "${WAV}" size)
+file(READ "${WAV}" header LIMIT 44 HEX)
+if(NOT size EQUAL 3260 OR NOT header STREQUAL
+    "52494646b40c000057415645666d7420100000000100020080bb000000ee02000400100064617461900c0000")
+    message(FATAL_ERROR "Expected 804 stereo PCM frames at 48 kHz, got ${size} bytes: ${header}")
+endif()
+file(READ "${WAV}" samples OFFSET 44 HEX)
+if(NOT samples MATCHES "[1-9a-f]")
+    message(FATAL_ERROR "Synthetic WAV has no signal")
+endif()
